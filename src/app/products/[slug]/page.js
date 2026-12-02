@@ -11,7 +11,8 @@ import ProductFAQ from "./ProductFAQ";
 import ProductRelated from "./ProductRelated";
 import Breadcrumbs from "@/components/breadcrumbs/Breadcrumbs";
 import ScrollRevealWrapper from "@/components/ScrollRevealWrapper";
-import { sanitizeProductForSeo, formatSeoTitle, formatSeoDescription, cleanGeoText } from "@/lib/seoSanitizer";
+import { PortableText } from "@portabletext/react";
+import { sanitizeProductForSeo, formatSeoTitle, formatSeoDescription, cleanGeoText, buildProductFaqs } from "@/lib/seoSanitizer";
 import "../Products.css";
 
 export const dynamicParams = false;
@@ -65,24 +66,37 @@ function getTypeDisplay(type) {
 function SpecValueDisplay({ value }) {
   if (typeof value !== 'string') return <>{value}</>;
 
+  let parsed = null;
   if (value.trim().startsWith('{') && value.trim().endsWith('}')) {
     try {
-      const parsed = JSON.parse(value);
-      return (
-        <span style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.9em' }}>
-          {Object.entries(parsed).map(([k, v]) => (
-            <span key={k}>
-              <strong>{k}:</strong> {v}
-            </span>
-          ))}
-        </span>
-      );
-    } catch (e) {
-      // Not valid JSON, just return value
+      parsed = JSON.parse(value);
+    } catch {
+      parsed = null;
     }
   }
 
+  if (parsed && typeof parsed === 'object') {
+    return (
+      <span style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.9em' }}>
+        {Object.entries(parsed).map(([k, v]) => (
+          <span key={k}>
+            <strong>{k}:</strong> {v}
+          </span>
+        ))}
+      </span>
+    );
+  }
+
   return <>{value}</>;
+}
+
+function formatSpecLabel(rawLabel) {
+  if (!rawLabel || typeof rawLabel !== "string") return "";
+  if (rawLabel.includes(" ")) return rawLabel;
+  return rawLabel
+    .replace(/^bms$/i, "BMS Protection")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/^./, (c) => c.toUpperCase());
 }
 
 function ProductKeySpecs({ product }) {
@@ -97,7 +111,7 @@ function ProductKeySpecs({ product }) {
       <div className="product-details__key-specs-grid">
         {keySpecs.map((spec, idx) => (
           <div key={spec._key || idx} className="product-details__key-spec-item">
-            <span className="product-details__key-spec-label">{spec.specName}</span>
+            <span className="product-details__key-spec-label">{formatSpecLabel(spec.specName)}</span>
             <span className="product-details__key-spec-value">
               <SpecValueDisplay value={spec.specValue} />
             </span>
@@ -138,7 +152,7 @@ function ProductSpecs({ product }) {
         <div className="product-details__specs-table">
           {fullSpecs.map((spec, idx) => (
             <div key={spec._key || idx} className="product-details__spec-row">
-              <span className="product-details__spec-label">{spec.specName}</span>
+              <span className="product-details__spec-label">{formatSpecLabel(spec.specName)}</span>
               <span className="product-details__spec-value">
                 <SpecValueDisplay value={spec.specValue} />
               </span>
@@ -576,6 +590,52 @@ export default async function ProductDetailsPage({ params }) {
 
   const uniqueH1 = buildUniqueProductH1(product, slugStr);
   const b2bBodyCopy = getCategoryBodyCopy(product, uniqueH1, displayModel);
+  const resolvedFaqs = buildProductFaqs(product, uniqueH1, displayModel);
+  const hasSanityRichDesc = Array.isArray(product.description) && product.description.length > 0;
+  const specSummaryPairs = [...(product.keySpecs || []), ...(product.fullSpecs || [])]
+    .filter((s) => s?.specName && s?.specValue && typeof s.specValue === "string" && !s.specValue.trim().startsWith("{"))
+    .slice(0, 5)
+    .map((s) => `${formatSpecLabel(s.specName)} (${s.specValue})`);
+
+  const categoryExportGuideMap = {
+    battery: {
+      blogHref: "/blog/lfp-battery-manufacturing-grade-a-cells-bms",
+      blogLabel: "Grade-A LiFePO4 Cell & Smart BMS Guide",
+      standards: "engineered to UL 1973, CE, IEC 62619, and UN38.3 dangerous-goods lithium transport requirements",
+      oemNote: "custom enclosure silk-screening, CAN/RS485 inverter protocol matching (Deye, Growatt, Victron, Schneider), and palletized 20GP/40HQ export crating",
+    },
+    inverter: {
+      blogHref: "/blog/quality-control-energy-storage",
+      blogLabel: "Solar Battery & Hybrid Inverter QC Standards",
+      standards: "engineered to CE, IEC 62109, RoHS, and ISO 9001:2015 thermal burn-in inspection standards",
+      oemNote: "custom front-panel livery, regional voltage pre-sets (120V/240V split-phase or 230V), and direct BMS communication pairing",
+    },
+    "electric-mobility": {
+      blogHref: "/blog/future-e-mobility-manufacturing-trends",
+      blogLabel: "Electric Scooter & Motorcycle OEM Fleet Guide",
+      standards: "built to UL 2272 / UL 2271 safety design, FCC Part 15, DOT/VIN stamping, and European EEC/COC homologation specifications",
+      oemNote: "CKD, SKD, or assembled steel-crate shipping, custom frame paint finishes, LCD dash logos, and 1%–2% matching service spare parts",
+    },
+    "portable-power": {
+      blogHref: "/blog/optimizing-supply-chains-factory-partnerships",
+      blogLabel: "Consolidated China Factory Container Sourcing",
+      standards: "manufactured to UL 2743, CE, FCC Part 15, RoHS, and UN38.3 freight test compliance",
+      oemNote: "region-matched AC outlets (US, EU, UK, AU, Universal), retail ISTA packaging, and mixed-container loading with foldable solar panels",
+    },
+    "power-bank": {
+      blogHref: "/blog/custom-power-bank-oem-capacity-guide",
+      blogLabel: "Custom Power Bank OEM Capacity & Margin Guide",
+      standards: "manufactured within IATA <100Wh cabin safety limits and built to UN38.3, CE, FCC, and RoHS standards",
+      oemNote: "laser-engraved brand logos, Pantone color runs, retail gift boxes, and full MSDS + UN38.3 port clearance files",
+    },
+    accessories: {
+      blogHref: "/blog/global-certifications-lithium-batteries",
+      blogLabel: "Global Solar & Lithium Export Standards Guide",
+      standards: "built to CE, RoHS, and ISO 9001:2015 incoming material grading protocols",
+      oemNote: "private-label retail cartons, barcode labeling, and container consolidation alongside batteries, inverters, and scooters",
+    },
+  };
+  const catGuide = categoryExportGuideMap[product.category] || categoryExportGuideMap.battery;
 
   const productSchema = {
     "@type": "Product",
@@ -629,9 +689,9 @@ export default async function ProductDetailsPage({ params }) {
     "@context": "https://schema.org",
     "@graph": [
       productSchema,
-      ...(product.faq && product.faq.length > 0 ? [{
+      ...(resolvedFaqs.length > 0 ? [{
         "@type": "FAQPage",
-        "mainEntity": product.faq.map(item => ({
+        "mainEntity": resolvedFaqs.map(item => ({
           "@type": "Question",
           "name": item.question,
           "acceptedAnswer": {
@@ -678,6 +738,33 @@ export default async function ProductDetailsPage({ params }) {
           </ScrollRevealWrapper>
         </div>
         <div className="product-details__full-content">
+          {(hasSanityRichDesc || specSummaryPairs.length > 0) && (
+            <ScrollRevealWrapper>
+              <section className="product-details__overview-card">
+                <h2 className="product-details__specs-heading">
+                  {uniqueH1} ({displayModel}) — Engineering &amp; OEM Supply Overview
+                </h2>
+                {hasSanityRichDesc && (
+                  <div className="product-details__prose">
+                    <PortableText value={product.description} />
+                  </div>
+                )}
+                <p className="product-details__overview-text">
+                  <strong>Model {displayModel}</strong> is manufactured at JoyHand’s ISO 9001:2015 Guangzhou facility under{" "}
+                  <Link href={`/products/category/${solutionSlug || "solar-batteries"}`}>{categoryDisplay}</Link>.
+                  {specSummaryPairs.length > 0 && ` Verified hardware specifications include ${specSummaryPairs.join(", ")}.`}
+                  {" "}Each wholesale production batch is {catGuide.standards}.
+                </p>
+                <p className="product-details__overview-text">
+                  B2B importers, distributors, and private-label brands ordering <strong>{uniqueH1}</strong> receive {catGuide.oemNote}. Explore full production inspection workflows on our{" "}
+                  <Link href="/manufacturing">50,000 m² manufacturing hub</Link>, review technical guidance in our{" "}
+                  <Link href={catGuide.blogHref}>{catGuide.blogLabel}</Link>, or{" "}
+                  <Link href="/contact-us">request container pricing and sample lead times</Link>.
+                </p>
+              </section>
+            </ScrollRevealWrapper>
+          )}
+
           {product.fullSpecs && product.fullSpecs.length > 0 && (
             <ScrollRevealWrapper>
               <ProductSpecs product={product} />
@@ -698,11 +785,14 @@ export default async function ProductDetailsPage({ params }) {
           )}
 
           <ScrollRevealWrapper>
-            <ProductFAQ product={product} />
+            <ProductFAQ product={product} uniqueName={uniqueH1} displayModel={displayModel} />
           </ScrollRevealWrapper>
           {/* Related Products Section Wrapper */}
           <ScrollRevealWrapper>
-            <RelatedProductsServerWrapper currentProductId={product.slug?.current || product.slug} />
+            <RelatedProductsServerWrapper
+              currentProductId={product.slug?.current || product.slug}
+              currentCategory={product.category}
+            />
           </ScrollRevealWrapper>
         </div>
       </div>
@@ -710,25 +800,45 @@ export default async function ProductDetailsPage({ params }) {
   );
 }
 
-// Server Component wrapper to fetch related products so we don't pass all products down
-async function RelatedProductsServerWrapper({ currentProductId }) {
+// Server Component wrapper to fetch topically relevant related products deterministically
+async function RelatedProductsServerWrapper({ currentProductId, currentCategory }) {
   let relatedProducts = [];
   try {
-    // Fetch a large pool from ALL categories, excluding the current product
-    const query = `*[_type == "product" && slug.current != $currentProductId]
+    const query = `*[_type == "product" && !(_id in path("drafts.**")) && slug.current != $currentProductId]
       { _id, name, model, category, slug, mainImage }`;
     const pool = await client.fetch(query, { currentProductId });
 
-    // Exclude redirected legacy slugs
     const validPool = (pool || []).filter(p => p.slug?.current && !isRedirectedSlug(p.slug.current));
 
-    // Fisher-Yates shuffle — gives true random order on every server render
-    const arr = [...validPool];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+    // Deterministic rotation seeded by currentProductId so crawlable internal links stay stable across builds
+    const seed = String(currentProductId || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const sameCategory = validPool.filter(p => p.category === currentCategory);
+    const companionMap = {
+      battery: ["inverter", "accessories"],
+      inverter: ["battery", "accessories"],
+      "electric-mobility": ["battery", "accessories"],
+      "portable-power": ["accessories", "power-bank"],
+      "power-bank": ["portable-power", "accessories"],
+      accessories: ["battery", "inverter"],
+    };
+    const companionCats = companionMap[currentCategory] || [];
+    const crossSell = validPool.filter(p => companionCats.includes(p.category));
+    const fallbackOthers = validPool.filter(p => p.category !== currentCategory && !companionCats.includes(p.category));
+
+    const rotate = (list) => {
+      if (list.length <= 1) return list;
+      const offset = seed % list.length;
+      return [...list.slice(offset), ...list.slice(0, offset)];
+    };
+
+    const primaryPick = rotate(sameCategory).slice(0, 8);
+    const remainingNeeded = 12 - primaryPick.length;
+    const secondaryPick = rotate(crossSell).slice(0, remainingNeeded);
+    const combined = [...primaryPick, ...secondaryPick];
+    if (combined.length < 12) {
+      combined.push(...rotate(fallbackOthers).slice(0, 12 - combined.length));
     }
-    relatedProducts = arr.slice(0, 12);
+    relatedProducts = combined.slice(0, 12);
   } catch (error) {
     console.error("Failed to fetch related products:", error);
   }

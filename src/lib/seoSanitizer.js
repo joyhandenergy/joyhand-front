@@ -180,3 +180,49 @@ export function formatSeoDescription(rawDesc, fallbackDesc = "") {
 
   return desc;
 }
+
+/**
+ * Build SKU-specific B2B FAQs so product pages and FAQPage JSON-LD avoid identical boilerplate.
+ */
+export function buildProductFaqs(product, uniqueName = "", displayModel = "") {
+  if (Array.isArray(product?.faq) && product.faq.length > 0) {
+    return product.faq;
+  }
+
+  const label = uniqueName || product?.name || "this product";
+  const modelNote = displayModel ? ` (Model ${displayModel})` : "";
+  const warrantyText = product?.warranty || "multi-year factory warranty coverage";
+  const specsList = (product?.keySpecs || [])
+    .filter((s) => s?.specName && s?.specValue && typeof s.specValue === "string" && !s.specValue.trim().startsWith("{"))
+    .slice(0, 3)
+    .map((s) => `${s.specName}: ${s.specValue}`)
+    .join(", ");
+
+  const catStandards = {
+    battery: "UL 1973, CE, IEC 62619, ISO 9001:2015, and UN38.3 maritime/air transport",
+    inverter: "CE, IEC 62109, UL 1741/1973 system compatibility, RoHS, and ISO 9001:2015",
+    "electric-mobility": "UL 2272, UL 2271, EEC/COC (L1e/L3e), DOT lighting/VIN, and UN38.3 battery freight",
+    "portable-power": "UL 2743, CE, FCC Part 15, RoHS, UN38.3, and ISO 9001:2015",
+    "power-bank": "IATA <100Wh cabin rules, UN38.3, CE, FCC Part 15, and RoHS",
+    accessories: "CE, IEC 61215 / 61730 (solar panels), RoHS, and ISO 9001:2015",
+  };
+
+  return [
+    {
+      question: `What OEM/ODM customization options are available for ${label}${modelNote}?`,
+      answer: `JoyHand supplies ${label}${modelNote} with private-label logo printing, custom chassis/enclosure finishes, retail packaging branding, and market-matched connector/voltage configurations directly from our Guangzhou factory.`,
+    },
+    {
+      question: `What are the core specifications and warranty terms for ${label}?`,
+      answer: `${label}${specsList ? ` features ${specsList}` : " is built with Grade-A industrial components"} and includes ${warrantyText} backed by serialized factory batch QC.`,
+    },
+    {
+      question: `Which export & safety standards is ${label}${modelNote} engineered to meet?`,
+      answer: `${label} is engineered to meet ${catStandards[product?.category] || "CE, UL, and UN38.3"} standards, with MSDS, test reports, and commercial customs paperwork prepared for container or LCL dispatch.`,
+    },
+    {
+      question: `What is the wholesale production lead time and container shipping option for ${label}?`,
+      answer: `Standard wholesale production runs take 20–30 days depending on order quantity and OEM branding, with 20GP/40HQ mixed-container consolidation available across batteries, inverters, scooters, and power banks.`,
+    },
+  ];
+}
