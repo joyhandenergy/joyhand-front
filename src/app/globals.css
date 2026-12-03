@@ -452,18 +452,18 @@ p {
   }
 }
 
-/* Primary Button (Solid Orange - WCAG AA contrast >= 4.5:1 with white text) */
+/* Primary Button (Solid Orange) */
 .btn--primary {
-  background-color: #c2410c;
+  background-color: var(--primary-color);
   color: var(--neutral-white) !important;
-  border-color: #c2410c;
-  box-shadow: 0 4px 15px rgba(194, 65, 12, 0.3);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 15px rgba(255, 127, 65, 0.3);
 }
 
 .btn--primary:hover {
-  background-color: #9a3412;
-  border-color: #9a3412;
-  box-shadow: 0 8px 25px rgba(194, 65, 12, 0.4);
+  background-color: var(--primary-color-dark);
+  border-color: var(--primary-color-dark);
+  box-shadow: 0 8px 25px rgba(255, 127, 65, 0.4);
 }
 
 /* Secondary Button (Solid Navy) */

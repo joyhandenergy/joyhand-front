@@ -155,28 +155,3 @@
     font-size: 0.85rem;
   }
 }
-
-/* Support for Dark Mode Preference */
-@media (prefers-color-scheme: dark) {
-  .cookie-card {
-    background: rgba(18, 27, 45, 0.95);
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .cookie-card__title {
-    color: white;
-  }
-
-  .cookie-card__text {
-    color: rgba(255, 255, 255, 0.7);
-  }
-
-  .cookie-card__link {
-    color: white;
-    border-bottom-color: rgba(255, 255, 255, 0.3);
-  }
-
-  .cookie-card__close:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
-}

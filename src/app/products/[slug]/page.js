@@ -289,9 +289,9 @@ function buildSingleProductTitle(product, slugStr) {
 
   let base = cleanedExisting
     ? cleanedExisting
-        .replace(/\s*[–—-]\s*(?:B2B|Global|Fleet|Off-Grid|Wholesale Africa|Solar Storage|Backup Power|Telecom UPS|Data Center Backup)\b.*$/i, "")
-        .replace(/\b(?:B2B\s*-\s*Global|B2B)\b/gi, "")
-        .trim()
+      .replace(/\s*[–—-]\s*(?:B2B|Global|Fleet|Off-Grid|Wholesale Africa|Solar Storage|Backup Power|Telecom UPS|Data Center Backup)\b.*$/i, "")
+      .replace(/\b(?:B2B\s*-\s*Global|B2B)\b/gi, "")
+      .trim()
     : buildUniqueProductH1(product, slugStr);
 
   // Strip trailing parentheses if long so the B2B supplier keyword fits cleanly in 64 chars
