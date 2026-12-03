@@ -19,15 +19,21 @@ const PILLAR_ICONS = {
 const InnovationShowcase = () => {
   const sectionRef = useRef(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const [allowDesktopVideo, setAllowDesktopVideo] = useState(false);
   const videoRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+    const isDesktop = typeof window !== "undefined" && window.innerWidth >= 768;
+    const prefersReducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           section.classList.add("is-visible");
+          if (isDesktop && !prefersReducedMotion) {
+            setAllowDesktopVideo(true);
+          }
           observer.disconnect();
         }
       },
@@ -43,27 +49,29 @@ const InnovationShowcase = () => {
         <div 
           className={`innovation-section__poster ${videoLoaded ? 'innovation-section__poster--hidden' : ''}`}
           style={{
-            backgroundImage: "url('/videos/heroImg/factory-poster.jpg')",
+            backgroundImage: "url('/videos/heroImg/factory-poster.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center"
           }}
         />
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className={`innovation-section__video ${videoLoaded ? 'innovation-section__video--loaded' : ''}`}
-          poster="/videos/heroImg/factory-poster.jpg"
-          onCanPlayThrough={() => setVideoLoaded(true)}
-        >
-          <source
-            src="/videos/heroImg/factory3.mp4"
-            type="video/mp4"
-          />
-        </video>
+        {allowDesktopVideo && (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className={`innovation-section__video ${videoLoaded ? 'innovation-section__video--loaded' : ''}`}
+            poster="/videos/heroImg/factory-poster.webp"
+            onCanPlayThrough={() => setVideoLoaded(true)}
+          >
+            <source
+              src="/videos/heroImg/factory3.mp4"
+              type="video/mp4"
+            />
+          </video>
+        )}
         
         <div className="innovation-section__overlay">
           <SuperRing

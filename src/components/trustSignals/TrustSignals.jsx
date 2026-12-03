@@ -55,9 +55,10 @@ const TrustSignals = () => {
                   <Image
                     src={partner.logo}
                     alt={partner.alt || "Partner logo"}
-                    fill
-                    sizes="120px"
+                    width={140}
+                    height={60}
                     className="trust__logo"
+                    style={{ width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }}
                     loading="lazy"
                   />
                 </div>

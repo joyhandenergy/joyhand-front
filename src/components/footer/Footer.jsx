@@ -79,11 +79,11 @@ export default function Footer() {
 
         {/* SOLUTIONS COLUMN */}
         <div className="footer__column">
-          <h4 className="footer__title">Solutions</h4>
+          <h2 className="footer__title">Solutions</h2>
           <ul className="footer__list">
             {solutions.map((item, idx) => (
               <li key={idx}>
-                <Link href={item.path} className="footer__link">{item.name}</Link>
+                <Link href={item.path} prefetch={false} className="footer__link">{item.name}</Link>
               </li>
             ))}
           </ul>
@@ -91,11 +91,11 @@ export default function Footer() {
 
         {/* COMPANY COLUMN */}
         <div className="footer__column">
-          <h4 className="footer__title">Company</h4>
+          <h2 className="footer__title">Company</h2>
           <ul className="footer__list">
             {company.map((item, idx) => (
               <li key={idx}>
-                <Link href={item.path} className="footer__link">{item.name}</Link>
+                <Link href={item.path} prefetch={false} className="footer__link">{item.name}</Link>
               </li>
             ))}
           </ul>
@@ -103,7 +103,7 @@ export default function Footer() {
 
         {/* GLOBAL OFFICES COLUMN */}
         <div className="footer__column">
-          <h4 className="footer__title">Global Presence</h4>
+          <h2 className="footer__title">Global Presence</h2>
           <ul className="footer__list">
             {globalOffices.map((office, idx) => (
               <li key={idx} className="footer__global-office">

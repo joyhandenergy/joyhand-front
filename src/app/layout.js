@@ -100,7 +100,7 @@ export default function RootLayout({ children }) {
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="ZyFJuWwL2y8wD47Zr+Zddg"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
 
         <PageLoader>

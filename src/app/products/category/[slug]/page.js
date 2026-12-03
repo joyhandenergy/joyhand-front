@@ -78,7 +78,7 @@ async function getProductsForCategory(filterCategory) {
       .map((p) => {
       let image = "/images/placeholder.jpg";
       try {
-        if (p.mainImage?.asset) image = urlFor(p.mainImage).url();
+        if (p.mainImage?.asset) image = urlFor(p.mainImage).width(600).auto("format").quality(80).url();
       } catch (e) {
         console.error("Image urlFor error", e);
       }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { PiArrowRight, PiMouseSimple, PiLightningFill, PiFactory, PiCertificate, PiUsers } from "react-icons/pi";
@@ -17,6 +17,16 @@ const STAT_ICONS = {
 
 export default function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [showDesktopVideo, setShowDesktopVideo] = useState(false);
+
+  useEffect(() => {
+    // Only load heavy background video on desktop after initial paint so Mobile LCP paints immediately from WebP poster
+    if (typeof window === "undefined" || window.innerWidth < 768) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+
+    const timer = setTimeout(() => setShowDesktopVideo(true), 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <>
@@ -35,17 +45,19 @@ export default function Hero() {
               className="hero__static-img"
             />
           </div>
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="hero__video hero__video--loaded"
-            poster="/videos/heroImg/hero-poster.webp"
-          >
-            <source src="/videos/heroImg/joyhand-hero-video.mp4" type="video/mp4" />
-          </video>
+          {showDesktopVideo && (
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="hero__video hero__video--loaded"
+              poster="/videos/heroImg/hero-poster.webp"
+            >
+              <source src="/videos/heroImg/joyhand-hero-video.mp4" type="video/mp4" />
+            </video>
+          )}
           <div className="hero__overlay"></div>
         </div>
 
@@ -75,7 +87,7 @@ export default function Hero() {
               </p>
 
               <div className="hero__actions">
-                <Link href="/products" className="btn btn--primary">
+                <Link href="/products" prefetch={false} className="btn btn--primary">
                   Explore Products <PiArrowRight />
                 </Link>
                 <button

@@ -42,8 +42,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(46, 196, 182, 0.1); /* Teal glass */
-  color: var(--accent-color-dark); /* Teal text */
+  background: rgba(15, 118, 110, 0.1);
+  color: #0f766e;
   padding: 3px 10px;
   border-radius: 100px;
   font-size: 0.68rem;

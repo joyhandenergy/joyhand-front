@@ -30,7 +30,7 @@ const EnergyPlatforms = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="energy-platforms" aria-labelledby="platforms-heading">
+    <section ref={sectionRef} className="energy-platforms" aria-label="Product Categories">
       
       <div className="energy-platforms__grid">
         {featuredCategories.map((platform, index) => (
@@ -39,7 +39,7 @@ const EnergyPlatforms = () => {
             className="platform-card"
             style={{ transitionDelay: `${index * 0.1}s` }}
           >
-            <Link href={`/products/category/${platform.slug}`} className="platform-card__link" aria-label={`View details for ${platform.title}`}>
+            <Link href={`/products/category/${platform.slug}`} prefetch={false} className="platform-card__link" aria-label={`View details for ${platform.title}`}>
               <div className="platform-card__image-wrapper">
                 <Image
                   src={platform.image}

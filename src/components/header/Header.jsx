@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -9,17 +9,17 @@ import PopUpModal from "../contactForm/PopUpModal";
 import { links, headerData } from "@/data";
 import "./Header.css";
 
+const subscribeNoop = () => () => {};
+const getClientTrue = () => true;
+const getServerFalse = () => false;
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(subscribeNoop, getClientTrue, getServerFalse);
   
   const pathName = usePathname();
 
@@ -136,7 +136,7 @@ export default function Header() {
                     className={`header__nav-link ${
                       pathName === link.href || (link.subLinks && pathName.startsWith(link.href)) ? "header__nav-link--active" : ""
                     }`}
-                    prefetch={true}
+                    prefetch={false}
                   >
                     {link.name}
                     {link.subLinks && <PiCaretDownBold className="header__nav-icon" />}
@@ -149,7 +149,7 @@ export default function Header() {
                           <Link
                             href={sub.href}
                             className="header__dropdown-link"
-                            prefetch={true}
+                            prefetch={false}
                           >
                             <span className="header__dropdown-text">{sub.name}</span>
                             <PiArrowRight className="header__dropdown-arrow" />
@@ -187,41 +187,35 @@ export default function Header() {
         <div 
           className={`header__mobile-menu ${isMenuOpen ? "header__mobile-menu--open" : ""}`}
           aria-hidden={!isMenuOpen}
+          inert={!isMenuOpen || undefined}
         >
           <div className="header__mobile-scroll-area">
             <nav className="header__mobile-nav" aria-label="Mobile navigation">
               {links.map((link) => (
                 <div key={link.name} className="header__mobile-item">
-                  <div
-                    className="header__mobile-link-wrapper"
-                    onClick={(e) => link.subLinks ? handleMobileDropdown(link.name, e) : null}
-                    role={link.subLinks ? "button" : "none"}
-                    tabIndex={link.subLinks ? 0 : -1}
-                    onKeyDown={(e) => {
-                      if ((e.key === "Enter" || e.key === " ") && link.subLinks) {
-                        handleMobileDropdown(link.name, e);
-                      }
-                    }}
-                    aria-expanded={activeDropdown === link.name}
-                  >
+                  <div className="header__mobile-link-wrapper">
                     <Link
                       href={link.href}
                       className={`header__mobile-link ${
                         pathName === link.href || (link.subLinks && pathName.startsWith(link.href)) ? "header__mobile-link--active" : ""
                       }`}
                       onClick={() => closeMenu()}
-                      prefetch={true}
+                      prefetch={false}
                     >
                       {link.name}
                     </Link>
                     {link.subLinks && (
-                      <div 
+                      <button
+                        type="button"
                         className="header__mobile-caret-zone"
+                        style={{ background: "transparent", border: "none", padding: 0 }}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
                           handleMobileDropdown(link.name, e);
                         }}
+                        aria-expanded={activeDropdown === link.name}
+                        aria-label={`Toggle ${link.name} submenu`}
                       >
                         <PiCaretDownBold
                           className={`header__mobile-caret ${
@@ -229,7 +223,7 @@ export default function Header() {
                           }`}
                           aria-hidden="true"
                         />
-                      </div>
+                      </button>
                     )}
                   </div>
                   {link.subLinks && (
@@ -245,7 +239,7 @@ export default function Header() {
                             href={sub.href}
                             className="header__mobile-sub-link"
                             onClick={closeMenu}
-                            prefetch={true}
+                            prefetch={false}
                           >
                             <span className="header__mobile-sub-indicator"></span>
                             {sub.name}

@@ -78,7 +78,7 @@ async function getFeaturedBlogPosts() {
       title: cleanGeoText(p.title),
       slug: p.slug,
       excerpt: cleanGeoText(p.excerpt || ""),
-      image: p.mainImage?.asset ? urlFor(p.mainImage).url() : "/images/placeholder.jpg",
+      image: p.mainImage?.asset ? urlFor(p.mainImage).width(720).auto("format").quality(80).url() : "/images/placeholder.jpg",
       date: p.publishedAt,
       readTime: p.readTime || "6 min read",
       category: cleanGeoText(p.category || "Energy Technology")

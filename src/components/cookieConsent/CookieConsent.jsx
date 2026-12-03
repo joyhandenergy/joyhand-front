@@ -11,14 +11,15 @@ export default function CookieConsent() {
   const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
+    let hasConsent = false;
     try {
-      const consent = localStorage.getItem("joyhand_cookie_consent");
-      if (!consent) {
-        const timer = setTimeout(() => setShow(true), 2000); // Delay for better UX
-        return () => clearTimeout(timer);
-      }
-    } catch (e) {
-      setShow(true);
+      hasConsent = Boolean(localStorage.getItem("joyhand_cookie_consent"));
+    } catch {
+      hasConsent = false;
+    }
+    if (!hasConsent) {
+      const timer = setTimeout(() => setShow(true), 2000);
+      return () => clearTimeout(timer);
     }
   }, []);
 
@@ -71,7 +72,7 @@ export default function CookieConsent() {
       </div>
 
       <div className="cookie-card__body">
-        <h4 className="cookie-card__title">{cookieData.title}</h4>
+        <p className="cookie-card__title">{cookieData.title}</p>
         <p className="cookie-card__text">
           {cookieData.description}
         </p>
