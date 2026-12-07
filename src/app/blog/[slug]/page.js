@@ -376,7 +376,7 @@ export default async function BlogDetailsPage({ params }) {
             "@type": "ListItem",
             "position": 2,
             "name": blogPost.category || "Technology",
-            "item": `https://www.joyhand.com/blog?category=${encodeURIComponent(blogPost.category || "Technology")}`
+            "item": "https://www.joyhand.com/blog"
           },
           {
             "@type": "ListItem",
@@ -665,6 +665,9 @@ export default async function BlogDetailsPage({ params }) {
                     <Link href="/products/category/solar-inverters">Hybrid Solar Inverter Supplier <PiArrowRight /></Link>
                   </li>
                   <li>
+                    <Link href="/products/category/portable-power-stations">Portable Power Station ODM <PiArrowRight /></Link>
+                  </li>
+                  <li>
                     <Link href="/products/category/power-banks">Custom Power Bank OEM <PiArrowRight /></Link>
                   </li>
                   <li>
@@ -672,6 +675,24 @@ export default async function BlogDetailsPage({ params }) {
                   </li>
                 </ul>
               </div>
+
+              {allPosts.length > 1 && (
+                <div className="sidebar-card sidebar-card--outline">
+                  <h4 className="sidebar-card__title">Related Engineering Guides</h4>
+                  <ul className="sidebar-card__list">
+                    {allPosts
+                      .filter((p) => p.slug !== blogPost.slug)
+                      .slice(0, 4)
+                      .map((related) => (
+                        <li key={related.slug}>
+                          <Link href={`/blog/${related.slug}`}>
+                            {related.title} <PiArrowRight />
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </ScrollRevealWrapper>
         </div>

@@ -12,7 +12,7 @@ import ProductRelated from "./ProductRelated";
 import Breadcrumbs from "@/components/breadcrumbs/Breadcrumbs";
 import ScrollRevealWrapper from "@/components/ScrollRevealWrapper";
 import { PortableText } from "@portabletext/react";
-import { sanitizeProductForSeo, formatSeoTitle, formatSeoDescription, cleanGeoText, buildProductFaqs } from "@/lib/seoSanitizer";
+import { sanitizeProductForSeo, formatSeoTitle, formatSeoDescription, cleanGeoText, buildProductFaqs, isTechAccessoryProduct } from "@/lib/seoSanitizer";
 import "../Products.css";
 
 export const dynamicParams = false;
@@ -266,13 +266,16 @@ function getCategoryB2bRole(category) {
 }
 
 function getCategoryBodyCopy(product, uniqueH1, displayModel) {
+  const accessoryCopy = isTechAccessoryProduct(product)
+    ? `Direct China OEM/ODM electronics manufacturer & wholesale supplier for ${uniqueH1} (Model: ${displayModel}). Available for private-label retail branding, custom laser-engraved logos, and bulk distribution built to CE, FCC, and RoHS standards.`
+    : `Direct China solar panel & outdoor solar hardware wholesale manufacturer for ${uniqueH1} (Model: ${displayModel}). Available in consolidated B2B container shipments engineered to CE, IEC, and RoHS standards.`;
   const roleCopyMap = {
     battery: `Direct China LiFePO4 battery manufacturer & wholesale ESS supplier for ${uniqueH1} (Model: ${displayModel}). Engineered with Grade-A cells for 48V/51.2V solar backup, telecom racks, and commercial ESS with private-label OEM branding.`,
     inverter: `Direct China hybrid solar inverter manufacturer & B2B supplier for ${uniqueH1} (Model: ${displayModel}). Built for split-phase 120V/240V and off-grid solar systems with wholesale container pricing and custom OEM firmware.`,
     "electric-mobility": `Direct China electric motorcycle, scooter & cargo tricycle factory for ${uniqueH1} (Model: ${displayModel}). Supplied wholesale to dealers and fleet operators with private-label liveries and compliance built to UL 2272 / EEC / DOT standards.`,
     "portable-power": `Direct portable power station ODM manufacturer & bulk solar generator supplier for ${uniqueH1} (Model: ${displayModel}). Available for white-label retail distribution with regional AC outlets and fast AC/solar recharge.`,
     "power-bank": `Direct custom power bank OEM manufacturer & private-label wholesale supplier for ${uniqueH1} (Model: ${displayModel}). Built to UN38.3 airline-safe standards with laser logo engraving and retail-ready packaging.`,
-    accessories: `Direct China solar panel & PV hardware wholesale manufacturer for ${uniqueH1} (Model: ${displayModel}). Available in consolidated B2B container shipments engineered to CE, IEC, and RoHS standards.`,
+    accessories: accessoryCopy,
   };
   return roleCopyMap[product.category] || `Direct China OEM/ODM manufacturer and wholesale B2B supplier for ${uniqueH1} (Model: ${displayModel}). Factory-direct container pricing and private-label customization available.`;
 }
@@ -358,10 +361,15 @@ export async function generateMetadata({ params }) {
       "custom power bank OEM manufacturer", "private label power bank supplier", "100W PD power bank factory",
       "MagSafe wireless power bank OEM", "built-in cable power bank wholesale"
     ],
-    accessories: [
-      "monocrystalline solar panel manufacturer", "550W bulk solar panels supplier", "foldable solar panel OEM",
-      "commercial solar street light manufacturer", "pure copper PV cable wholesale"
-    ],
+    accessories: isTechAccessoryProduct(product)
+      ? [
+          "USB-C hub OEM manufacturer", "Thunderbolt docking station wholesale", "wireless HDMI extender supplier",
+          "NVMe SSD enclosure OEM factory", "GaN charger private label", "commercial tech accessories supplier"
+        ]
+      : [
+          "monocrystalline solar panel manufacturer", "550W bulk solar panels supplier", "foldable solar panel OEM",
+          "commercial solar street light manufacturer", "pure copper PV cable wholesale"
+        ],
   };
   const keywords = [
     ...(categoryKeywords[product.category] || []),
@@ -424,7 +432,9 @@ function buildFallbackDesc(product) {
     "electric-mobility": `Direct China factory & wholesale supplier of ${product.name}${modelText} – high-torque electric scooters and motorcycles built to UL 2272, EEC & DOT standards for retail and delivery fleets.`,
     "portable-power": `Portable power station ODM manufacturer & bulk solar generator supplier: ${product.name}${modelText} with pure sine wave AC output and fast solar/AC recharge.`,
     "power-bank": `Custom power bank OEM manufacturer & white-label wholesale supplier: ${product.name}${modelText} with PD fast charging built to CE, FCC & UN38.3 standards.`,
-    accessories: `Direct China wholesale manufacturer of ${product.name}${modelText} – monocrystalline solar panels, street lighting & PV hardware for B2B container supply.`,
+    accessories: isTechAccessoryProduct(product)
+      ? `Direct China OEM electronics manufacturer of ${product.name}${modelText} – USB-C hubs, docking stations, HDMI & SSD hardware for B2B wholesale.`
+      : `Direct China wholesale manufacturer of ${product.name}${modelText} – monocrystalline solar panels, outdoor solar lighting & PV hardware for B2B supply.`,
   };
   return descMap[product.category] || `JoyHand ${product.name}${modelText} – China OEM/ODM manufacturer & wholesale B2B supplier. Request factory container pricing.`;
 }
@@ -512,7 +522,11 @@ export default async function ProductDetailsPage({ params }) {
     images = ["/homeImg/businessModelImage001.jpg"];
   }
 
-  const categoryDisplay = getCategoryDisplay(product.category);
+  const categoryDisplay = isTechAccessoryProduct(product)
+    ? "Tech Accessories"
+    : product.category === "accessories"
+      ? "Solar Panels & Outdoor Solar"
+      : getCategoryDisplay(product.category);
   const categoryIcon = getCategoryIcon(product.category);
   const typeDisplay = getTypeDisplay(product.type || localProduct?.type);
   const videoId = product.youtubeVideoId || localProduct?.youtubeVideoId || null;
@@ -523,7 +537,7 @@ export default async function ProductDetailsPage({ params }) {
   else if (product.category === "electric-mobility") solutionSlug = "electric-motorcycles";
   else if (product.category === "portable-power") solutionSlug = "portable-power-stations";
   else if (product.category === "power-bank") solutionSlug = "power-banks";
-  else if (product.category === "accessories") solutionSlug = "solar-accessories";
+  else if (product.category === "accessories") solutionSlug = isTechAccessoryProduct(product) ? "tech-accessories" : "solar-accessories";
 
   // Handle Sanity block content description
   let plainTextDescription = "";
@@ -594,8 +608,16 @@ export default async function ProductDetailsPage({ params }) {
   const hasSanityRichDesc = Array.isArray(product.description) && product.description.length > 0;
   const specSummaryPairs = [...(product.keySpecs || []), ...(product.fullSpecs || [])]
     .filter((s) => s?.specName && s?.specValue && typeof s.specValue === "string" && !s.specValue.trim().startsWith("{"))
-    .slice(0, 5)
+    .slice(0, 10)
     .map((s) => `${formatSpecLabel(s.specName)} (${s.specValue})`);
+  const featureHighlights = (product.features || [])
+    .filter((f) => typeof f === "string" && f.trim())
+    .slice(0, 4)
+    .map((f) => cleanGeoText(f));
+  const applicationTags = (product.applications || [])
+    .filter((a) => typeof a === "string" && a.trim())
+    .slice(0, 4)
+    .map((a) => cleanGeoText(a));
 
   const categoryExportGuideMap = {
     battery: {
@@ -628,12 +650,19 @@ export default async function ProductDetailsPage({ params }) {
       standards: "manufactured within IATA <100Wh cabin safety limits and built to UN38.3, CE, FCC, and RoHS standards",
       oemNote: "laser-engraved brand logos, Pantone color runs, retail gift boxes, and full MSDS + UN38.3 port clearance files",
     },
-    accessories: {
-      blogHref: "/blog/global-certifications-lithium-batteries",
-      blogLabel: "Global Solar & Lithium Export Standards Guide",
-      standards: "built to CE, RoHS, and ISO 9001:2015 incoming material grading protocols",
-      oemNote: "private-label retail cartons, barcode labeling, and container consolidation alongside batteries, inverters, and scooters",
-    },
+    accessories: isTechAccessoryProduct(product)
+      ? {
+          blogHref: "/blog/oem-vs-odm-manufacturing-partner",
+          blogLabel: "OEM vs. ODM China Manufacturing Partner Guide",
+          standards: "built to CE, FCC Part 15, RoHS, and ISO 9001:2015 hardware QC protocols",
+          oemNote: "private-label retail boxes, custom laser-engraved logos, barcode labeling, and air or sea freight consolidation",
+        }
+      : {
+          blogHref: "/blog/global-certifications-lithium-batteries",
+          blogLabel: "Global Solar & Lithium Export Standards Guide",
+          standards: "built to CE, RoHS, and ISO 9001:2015 incoming material grading protocols",
+          oemNote: "private-label retail cartons, barcode labeling, and container consolidation alongside batteries, inverters, and scooters",
+        },
   };
   const catGuide = categoryExportGuideMap[product.category] || categoryExportGuideMap.battery;
 
@@ -738,32 +767,33 @@ export default async function ProductDetailsPage({ params }) {
           </ScrollRevealWrapper>
         </div>
         <div className="product-details__full-content">
-          {(hasSanityRichDesc || specSummaryPairs.length > 0) && (
-            <ScrollRevealWrapper>
-              <section className="product-details__overview-card">
-                <h2 className="product-details__specs-heading">
-                  {uniqueH1} ({displayModel}) — Engineering &amp; OEM Supply Overview
-                </h2>
-                {hasSanityRichDesc && (
-                  <div className="product-details__prose">
-                    <PortableText value={product.description} />
-                  </div>
-                )}
-                <p className="product-details__overview-text">
-                  <strong>Model {displayModel}</strong> is manufactured at JoyHand’s ISO 9001:2015 Guangzhou facility under{" "}
-                  <Link href={`/products/category/${solutionSlug || "solar-batteries"}`}>{categoryDisplay}</Link>.
-                  {specSummaryPairs.length > 0 && ` Verified hardware specifications include ${specSummaryPairs.join(", ")}.`}
-                  {" "}Each wholesale production batch is {catGuide.standards}.
-                </p>
-                <p className="product-details__overview-text">
-                  B2B importers, distributors, and private-label brands ordering <strong>{uniqueH1}</strong> receive {catGuide.oemNote}. Explore full production inspection workflows on our{" "}
-                  <Link href="/manufacturing">50,000 m² manufacturing hub</Link>, review technical guidance in our{" "}
-                  <Link href={catGuide.blogHref}>{catGuide.blogLabel}</Link>, or{" "}
-                  <Link href="/contact-us">request container pricing and sample lead times</Link>.
-                </p>
-              </section>
-            </ScrollRevealWrapper>
-          )}
+          <ScrollRevealWrapper>
+            <section className="product-details__overview-card">
+              <h2 className="product-details__specs-heading">
+                {uniqueH1} ({displayModel}) — Engineering &amp; OEM Supply Overview
+              </h2>
+              {hasSanityRichDesc && (
+                <div className="product-details__prose">
+                  <PortableText value={product.description} />
+                </div>
+              )}
+              <p className="product-details__overview-text">
+                <strong>Model {displayModel}</strong> is manufactured at JoyHand’s ISO 9001:2015 Guangzhou facility under{" "}
+                <Link href={`/products/category/${solutionSlug || "solar-batteries"}`}>{categoryDisplay}</Link>.
+                {specSummaryPairs.length > 0 && ` Verified hardware specifications include ${specSummaryPairs.join(", ")}.`}
+                {featureHighlights.length > 0 && ` Core design advantages cover ${featureHighlights.join("; ")}.`}
+                {" "}Each wholesale production batch is {catGuide.standards}.
+              </p>
+              <p className="product-details__overview-text">
+                B2B importers, distributors, and private-label brands ordering <strong>{uniqueH1}</strong> receive {catGuide.oemNote}.
+                {applicationTags.length > 0 && ` Typical deployment scenarios include ${applicationTags.join(", ")}.`}
+                {" "}Explore full production inspection workflows on our{" "}
+                <Link href="/manufacturing">50,000 m² manufacturing hub</Link>, review technical guidance in our{" "}
+                <Link href={catGuide.blogHref}>{catGuide.blogLabel}</Link>, or{" "}
+                <Link href="/contact-us">request container pricing and sample lead times</Link>.
+              </p>
+            </section>
+          </ScrollRevealWrapper>
 
           {product.fullSpecs && product.fullSpecs.length > 0 && (
             <ScrollRevealWrapper>
@@ -812,18 +842,28 @@ async function RelatedProductsServerWrapper({ currentProductId, currentCategory 
 
     // Deterministic rotation seeded by currentProductId so crawlable internal links stay stable across builds
     const seed = String(currentProductId || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-    const sameCategory = validPool.filter(p => p.category === currentCategory);
+    const isSolarAccessoryItem = (p) => /solar/i.test(`${p.slug?.current || ""} ${p.name || ""}`);
+    const currentIsTechAccessory = currentCategory === "accessories" && !isSolarAccessoryItem({ slug: { current: currentProductId }, name: currentProductId });
+    const sameCategory = validPool.filter((p) => {
+      if (p.category !== currentCategory) return false;
+      if (currentCategory !== "accessories") return true;
+      return currentIsTechAccessory ? !isSolarAccessoryItem(p) : isSolarAccessoryItem(p);
+    });
     const companionMap = {
       battery: ["inverter", "accessories"],
       inverter: ["battery", "accessories"],
       "electric-mobility": ["battery", "accessories"],
       "portable-power": ["accessories", "power-bank"],
       "power-bank": ["portable-power", "accessories"],
-      accessories: ["battery", "inverter"],
+      accessories: currentIsTechAccessory ? ["power-bank", "portable-power"] : ["battery", "inverter"],
+    };
+    const isCoreSolarOrSameCat = (p) => {
+      if (p.category !== "accessories") return true;
+      return currentIsTechAccessory ? !isSolarAccessoryItem(p) : isSolarAccessoryItem(p);
     };
     const companionCats = companionMap[currentCategory] || [];
-    const crossSell = validPool.filter(p => companionCats.includes(p.category));
-    const fallbackOthers = validPool.filter(p => p.category !== currentCategory && !companionCats.includes(p.category));
+    const crossSell = validPool.filter(p => companionCats.includes(p.category) && isCoreSolarOrSameCat(p));
+    const fallbackOthers = validPool.filter(p => p.category !== currentCategory && !companionCats.includes(p.category) && isCoreSolarOrSameCat(p));
 
     const rotate = (list) => {
       if (list.length <= 1) return list;
@@ -847,7 +887,7 @@ async function RelatedProductsServerWrapper({ currentProductId, currentCategory 
   const normalizedRelated = relatedProducts.map(p => ({
     id: p.slug?.current,
     slug: p.slug?.current,
-    name: p.name,
+    name: cleanGeoText(p.name),
     model: p.model,
     category: p.category,
     image: p.mainImage?.asset ? urlFor(p.mainImage).url() : "/images/placeholder.jpg",

@@ -49,6 +49,25 @@ const nextConfig = {
   /* 301 Redirects — old slugs → final short pain-point slugs */
   async redirects() {
     return [
+      // Canonical Host Redirect: enforce www.joyhand.com over apex joyhand.com
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "joyhand.com" }],
+        destination: "https://www.joyhand.com/:path*",
+        permanent: true,
+      },
+
+      // Legacy 404 URLs from Google Search Console
+      { source: "/contact_Us", destination: "/contact-us", permanent: true },
+      { source: "/contact_us", destination: "/contact-us", permanent: true },
+      { source: "/datasheets/EM11000-48L-P.pdf", destination: "/products/11kw-parallel-inverter", permanent: true },
+      { source: "/datasheets/HF-12KW-48V.pdf", destination: "/products/12kw-hybrid-solar-inverter", permanent: true },
+      { source: "/datasheets/:slug*", destination: "/products", permanent: true },
+      { source: "/blog/lithium-vs-lead-acid-batteries", destination: "/blog/lifepo4-vs-lead-acid-10-year-cost-breakdown", permanent: true },
+      { source: "/blog/off-grid-vs-hybrid-solar", destination: "/blog/solar-battery-sizing-5kwh-10kwh-lifepo4", permanent: true },
+      { source: "/category/eWheel-Chairs-c129495888", destination: "/products/category/electric-motorcycles", permanent: true },
+      { source: "/category/eBicycles-c124119062", destination: "/products/category/electric-motorcycles", permanent: true },
+
       // SEO Migrations for Upgraded Category URLs
       { source: "/products/category/storage-batteries", destination: "/products/category/solar-batteries", permanent: true },
       { source: "/products/category/electric-mobility", destination: "/products/category/electric-motorcycles", permanent: true },
@@ -377,6 +396,7 @@ const nextConfig = {
       { source: "/products/hdmi-2-1-8k-60hz-converter", destination: "/products/category/solar-accessories", permanent: true },
       { source: "/products/115-light-mouse-nfc", destination: "/products/category/solar-accessories", permanent: true },
       { source: "/products/10-in-1-8k-hub", destination: "/products/category/solar-accessories", permanent: true },
+      { source: "/products/60w-foldable-monocrystalline-solar-panel-1", destination: "/products/60w-foldable-monocrystalline-solar-panel", permanent: true },
     ];
   },
 

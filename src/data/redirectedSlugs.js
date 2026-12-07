@@ -254,7 +254,8 @@ export const REDIRECTED_PRODUCT_SLUGS = new Set([
   "fruit-recorder-ai-assistant-all-in-one",
   "hdmi-2-1-8k-60hz-converter",
   "115-light-mouse-nfc",
-  "10-in-1-8k-hub"
+  "10-in-1-8k-hub",
+  "60w-foldable-monocrystalline-solar-panel-1"
 ]);
 
 export function isRedirectedSlug(slug) {

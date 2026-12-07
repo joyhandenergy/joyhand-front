@@ -4,7 +4,7 @@ import CategoryClient from "./CategoryClient";
 import PageHeader from "@/components/pageHeader/PageHeader";
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
-import { cleanGeoText, formatSeoTitle, formatSeoDescription } from "@/lib/seoSanitizer";
+import { cleanGeoText, formatSeoTitle, formatSeoDescription, isTechAccessoryProduct } from "@/lib/seoSanitizer";
 import "../../Products.css";
 
 export const runtime = "edge";
@@ -129,6 +129,12 @@ export default async function SolutionsPage({ params, searchParams }) {
   if (!config) notFound();
 
   let allProducts = await getProductsForCategory(config.filterCategory);
+
+  if (slug === "tech-accessories") {
+    allProducts = allProducts.filter((p) => isTechAccessoryProduct(p));
+  } else if (slug === "solar-accessories" || slug === "accessories") {
+    allProducts = allProducts.filter((p) => !isTechAccessoryProduct(p));
+  }
 
   allProducts = allProducts.map(p => ({
     ...p,

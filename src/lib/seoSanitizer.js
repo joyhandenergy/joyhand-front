@@ -47,7 +47,11 @@ export function cleanGeoText(text) {
     .replace(/Karachi and Dhaka/gi, "commercial logistics fleets")
     .replace(/\bPHCN(?:\s+supply)?\b/gi, "grid power")
     .replace(/\s*[–—|,-]?\s*\bWholesale\s+Africa\b/gi, "")
-    .replace(/\b(?:across|in|for)\s+Africa\b/gi, "globally")
+    .replace(/\b(?:across|in|for)\s+(?:Sub-Saharan\s+)?Africa\b/gi, "globally")
+    .replace(/\b(?:East|West|North|South(?:ern)?|Sub-Saharan)\s+Africa\b/gi, "")
+    .replace(/\bAfrica\b/gi, "")
+    .replace(/\b(?:South|Southeast)\s+Asia\b/gi, "")
+    .replace(/\b(?:African|South\s+Asian)\b/gi, "commercial")
     // Enforce "built to [Standard] standards" instead of claiming certificate ownership
     .replace(/(?:built to|manufactured to|compliant with)\s+((?:UL\s*\d+|UN\s*38\.3|ISO\s*\d+(?::\d+)?|CE|IEC|FCC|RoHS|DOT|EEC|COC|EN\s*\d+)(?:\s*[,/&]\s*(?:UL\s*\d+|UN\s*38\.3|ISO\s*\d+(?::\d+)?|CE|IEC|FCC|RoHS|DOT|EEC|COC|EN\s*\d+))*)\s+certified\b/gi, "built to $1 standards")
     .replace(/\b((?:UL\s*\d+|UN\s*38\.3|ISO\s*\d+(?::\d+)?|CE|IEC|FCC|RoHS|DOT|EEC|COC|EN\s*\d+)(?:\s*[,/&]\s*(?:UL\s*\d+|UN\s*38\.3|ISO\s*\d+(?::\d+)?|CE|IEC|FCC|RoHS|DOT|EEC|COC|EN\s*\d+))*)\s+certified\b/gi, "built to $1 standards")
@@ -181,6 +185,12 @@ export function formatSeoDescription(rawDesc, fallbackDesc = "") {
   return desc;
 }
 
+export function isTechAccessoryProduct(product) {
+  if (!product || product.category !== "accessories") return false;
+  const ident = `${product.slug?.current || product.slug || ""} ${product.name || ""}`;
+  return !/solar/i.test(ident);
+}
+
 /**
  * Build SKU-specific B2B FAQs so product pages and FAQPage JSON-LD avoid identical boilerplate.
  */
@@ -204,7 +214,9 @@ export function buildProductFaqs(product, uniqueName = "", displayModel = "") {
     "electric-mobility": "UL 2272, UL 2271, EEC/COC (L1e/L3e), DOT lighting/VIN, and UN38.3 battery freight",
     "portable-power": "UL 2743, CE, FCC Part 15, RoHS, UN38.3, and ISO 9001:2015",
     "power-bank": "IATA <100Wh cabin rules, UN38.3, CE, FCC Part 15, and RoHS",
-    accessories: "CE, IEC 61215 / 61730 (solar panels), RoHS, and ISO 9001:2015",
+    accessories: isTechAccessoryProduct(product)
+      ? "CE, FCC Part 15, RoHS, USB-IF/HDMI hardware compatibility, and ISO 9001:2015"
+      : "CE, IEC 61215 / 61730 (solar panels), RoHS, and ISO 9001:2015",
   };
 
   return [

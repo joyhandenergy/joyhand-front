@@ -12,7 +12,8 @@ export const links = [
       { name: "Portable Power Stations", href: "/products/category/portable-power-stations" },
       { name: "Electric Motorcycles & Scooters", href: "/products/category/electric-motorcycles" },
       { name: "Power Banks", href: "/products/category/power-banks" },
-      { name: "Solar Panels & Accessories", href: "/products/category/solar-accessories" }
+      { name: "Solar Panels", href: "/products/category/solar-accessories" },
+      { name: "Tech Accessories", href: "/products/category/tech-accessories" }
     ]
   },
   { name: "Manufacturing", href: "/manufacturing" },
@@ -56,7 +57,8 @@ export const footerData = {
     { name: "Portable Power Stations", path: "/products/category/portable-power-stations" },
     { name: "Electric Scooters & Motorcycles", path: "/products/category/electric-motorcycles" },
     { name: "Custom OEM Power Banks", path: "/products/category/power-banks" },
-    { name: "Solar Panels & Street Lights", path: "/products/category/solar-accessories" }
+    { name: "Solar Panels & Street Lights", path: "/products/category/solar-accessories" },
+    { name: "Tech & Connectivity Accessories", path: "/products/category/tech-accessories" }
   ],
   company: [
     { name: "About Us", path: "/about-us" },
@@ -630,7 +632,8 @@ export const solutionLinks = [
   { slug: "portable-power-stations", name: "Portable Power" },
   { slug: "electric-motorcycles", name: "Electric Motorcycles" },
   { slug: "power-banks", name: "Power Banks" },
-  { slug: "solar-accessories", name: "Solar Accessories" },
+  { slug: "solar-accessories", name: "Solar Panels" },
+  { slug: "tech-accessories", name: "Tech Accessories" },
 ];
 
 export const solutionConfigs = {
@@ -855,28 +858,28 @@ export const solutionConfigs = {
   },
   "solar-accessories": {
     pageTitle: "Solar Panel Wholesale Manufacturer & Supplier | JoyHand",
-    metaDescription: "Monocrystalline solar panel wholesale manufacturer & supplier. Bulk 550W PV panels, foldable OEM solar panels, solar street lights & PV cables.",
+    metaDescription: "Monocrystalline solar panel wholesale manufacturer & supplier. Bulk 550W PV panels, foldable OEM solar panels, solar street lights & outdoor solar kits.",
     canonicalUrl: "https://www.joyhand.com/products/category/solar-accessories",
-    metaKeywords: ["solar panel wholesale manufacturer", "monocrystalline solar panel manufacturer", "550W bulk solar panels supplier", "foldable portable solar panel OEM", "commercial solar street light manufacturer", "pure copper PV cable supplier"],
+    metaKeywords: ["solar panel wholesale manufacturer", "monocrystalline solar panel manufacturer", "550W bulk solar panels supplier", "foldable portable solar panel OEM", "commercial solar street light manufacturer", "outdoor solar hardware supplier"],
     breadcrumbBadge: "SOLAR PANELS & LIGHTING",
-    h1Title: "Solar Panel & Commercial Solar Street Light Wholesale Manufacturer",
-    heroSubtitle: "Direct China factory supplier of Tier-1 550W monocrystalline solar panels, OEM foldable portable panels, commercial LED solar street lights, and pure copper PV cabling.",
-    title: "Solar Panel & Commercial PV Hardware Wholesale Manufacturing",
+    h1Title: "Solar Panel & Commercial Outdoor Solar Wholesale Manufacturer",
+    heroSubtitle: "Direct China factory supplier of OEM foldable monocrystalline solar panels (40W–200W), commercial solar hardware, and off-grid outdoor solar kits.",
+    title: "Solar Panel & Outdoor Solar Wholesale Manufacturing",
     filterCategory: "accessories",
     image: "/homeImg/energyPlatformImage06.jpg",
-    description: "Direct China factory supplier of Tier-1 550W monocrystalline solar panels, OEM foldable portable panels, commercial LED solar street lights, and pure copper PV cabling.",
+    description: "Direct China factory supplier of OEM foldable monocrystalline solar panels (40W–200W), commercial solar hardware, and off-grid outdoor solar kits.",
     keywords: "solar panel wholesale manufacturer, monocrystalline solar panel manufacturer, foldable solar panel OEM, commercial solar street light manufacturer",
     intro: {
-      heading: "Wholesale Monocrystalline Solar Panels, Foldable OEM Kits & Solar Street Lights",
-      body: "Operating as a direct solar panel wholesale manufacturer and balance-of-system factory supplier in China, JoyHand Energy consolidates bulk monocrystalline PV panels (up to 550W), foldable portable solar panels for power stations, commercial all-in-one LED solar street lights, and pure copper PV cabling for EPC contractors and regional importers. Every solar panel and outdoor lighting system is built to CE, IEC, and RoHS engineering standards inside our ISO 9001:2015 manufacturing hub, letting distributors consolidate panels, batteries, and inverters into a single factory shipment.",
+      heading: "Wholesale Monocrystalline Solar Panels, Foldable OEM Kits & Outdoor Solar",
+      body: "Operating as a direct solar panel wholesale manufacturer and off-grid solar factory supplier in China, JoyHand Energy consolidates OEM foldable monocrystalline solar panels (40W–200W) for portable power stations and commercial outdoor solar hardware for EPC contractors and regional importers. Every solar panel and outdoor solar unit is built to CE, IEC, and RoHS engineering standards inside our ISO 9001:2015 manufacturing hub, letting distributors combine panels, LiFePO4 batteries, and hybrid inverters into one factory container.",
       advantages: [
         {
           title: "Consolidated Container Loading",
-          desc: "Combine bulk 550W monocrystalline panels, LiFePO4 batteries, and hybrid inverters in one factory container to cut landed freight cost."
+          desc: "Combine foldable monocrystalline panels, LiFePO4 batteries, and hybrid inverters in one factory container to cut landed freight cost."
         },
         {
-          title: "Foldable OEM & Street Light Lines",
-          desc: "Supply 60W–200W foldable solar kits for portable stations alongside commercial municipal LED solar street lights."
+          title: "Foldable OEM & Outdoor Solar Lines",
+          desc: "Supply 40W–200W ETFE foldable solar kits engineered to pair cleanly with portable power stations alongside outdoor solar units."
         },
         {
           title: "International Export Compliance",
@@ -887,9 +890,52 @@ export const solutionConfigs = {
     bottomContent: `
       <h2>Complete Solar Panel &amp; EPC Balance-of-System Supply</h2>
       <ul>
-        <li><strong>High-Efficiency Monocrystalline Cells:</strong> Half-cut PERC and foldable ETFE-laminated solar panels engineered for high-ambient temperature yield.</li>
-        <li><strong>Municipal &amp; Commercial Solar Lighting:</strong> Integrated LiFePO4-powered LED solar street lights for highways, estates, campuses, and off-grid security.</li>
+        <li><strong>High-Efficiency Monocrystalline Cells:</strong> Foldable ETFE-laminated solar panels engineered for high-ambient temperature yield and outdoor portability.</li>
+        <li><strong>Commercial Solar Integration:</strong> Ready-to-deploy pairing for 12V/24V/48V off-grid banks and portable LiFePO4 power stations.</li>
       </ul>
+      <h2>Distributor FAQ</h2>
+      <p><strong>Q: Can foldable solar panels be bundled OEM with JoyHand portable power stations?</strong><br/>A: Yes, 40W–200W foldable monocrystalline panels can be private-labeled and matched with MC4/Anderson/DC cables for bulk container dispatch.</p>
+    `
+  },
+  "tech-accessories": {
+    pageTitle: "USB-C Hubs, Docks & Tech Accessories OEM | JoyHand",
+    metaDescription: "China OEM/ODM supplier of USB-C & Thunderbolt docking stations, wireless HDMI extenders, NVMe SSD enclosures, AI voice recorders & Qi2/GaN chargers.",
+    canonicalUrl: "https://www.joyhand.com/products/category/tech-accessories",
+    metaKeywords: ["USB-C hub OEM manufacturer", "Thunderbolt docking station wholesale", "wireless HDMI extender supplier", "NVMe SSD enclosure OEM factory", "AI voice recorder wholesale", "GaN charger private label"],
+    breadcrumbBadge: "TECH & CONNECTIVITY",
+    h1Title: "USB-C Hubs, Docks & Smart Tech Accessories OEM Manufacturer",
+    heroSubtitle: "Direct China OEM/ODM supplier of multi-port USB-C and Thunderbolt 5 docking stations, 4K wireless HDMI extenders, NVMe SSD enclosures, AI meeting recorders, and GaN chargers.",
+    title: "USB-C Docks, Wireless HDMI & Smart Tech Accessories OEM",
+    filterCategory: "accessories",
+    image: "/homeImg/energyPlatformImage06.jpg",
+    description: "Direct China OEM/ODM supplier of multi-port USB-C and Thunderbolt 5 docking stations, 4K wireless HDMI extenders, NVMe SSD enclosures, AI meeting recorders, and GaN chargers.",
+    keywords: "USB-C hub OEM manufacturer, Thunderbolt docking station wholesale, wireless HDMI extender supplier, NVMe SSD enclosure OEM factory, GaN charger private label",
+    intro: {
+      heading: "Wholesale USB-C Docking Stations, Wireless HDMI, SSD Enclosures & Smart Gear",
+      body: "JoyHand supplies wholesale B2B distributors, retail electronics brands, and enterprise IT buyers with precision-machined USB-C and Thunderbolt 5 hubs, 1080P/4K wireless HDMI display extenders, 40Gbps/80Gbps NVMe M.2 SSD enclosures, AI voice & meeting recorders, and GaN/Qi2 multi-device chargers. Built to CE, FCC Part 15, and RoHS standards, every SKU supports laser-engraved private-label logos, custom retail gift boxes, and air or sea freight consolidation.",
+      advantages: [
+        {
+          title: "Private-Label Aluminum Finishing",
+          desc: "Custom laser-engraved brand marks, Pantone retail boxes, and SKU barcode packaging for e-commerce and retail channels."
+        },
+        {
+          title: "High-Bandwidth USB4 & HDMI Hardware",
+          desc: "Dual/triple 4K@60Hz hubs, 80Gbps Thunderbolt 5 docks, cooling-fan SSD enclosures, and zero-cable wireless HDMI kits."
+        },
+        {
+          title: "CE, FCC & RoHS Ready",
+          desc: "Full functional aging tests and customs compliance documentation prepared for global distributor imports."
+        }
+      ]
+    },
+    bottomContent: `
+      <h2>B2B Wholesale Tech Connectivity &amp; Charging Supply</h2>
+      <ul>
+        <li><strong>Docking &amp; Storage Ecosystem:</strong> 5-in-1 to 16-in-1 USB-C hubs, Steam Deck docks, laptop stand docks, and 40Gbps/80Gbps M.2 SSD enclosures.</li>
+        <li><strong>Display, Audio &amp; Power Accessories:</strong> 1080P/4K wireless HDMI extenders, AI smart voice recorders, and 65W GaN / Qi2 wireless chargers.</li>
+      </ul>
+      <h2>Distributor FAQ</h2>
+      <p><strong>Q: Can I order private-label USB-C hubs and HDMI extenders alongside power banks?</strong><br/>A: Yes, retail electronics and accessory brands can mix USB-C docks, SSD enclosures, wireless HDMI kits, and OEM power banks in a single wholesale shipment.</p>
     `
   }
 };
