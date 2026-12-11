@@ -72,6 +72,7 @@ const nextConfig = {
       { source: "/products/category/storage-batteries", destination: "/products/category/solar-batteries", permanent: true },
       { source: "/products/category/electric-mobility", destination: "/products/category/electric-motorcycles", permanent: true },
       { source: "/products/category/accessories", destination: "/products/category/solar-accessories", permanent: true },
+      { source: "/products/category/phone-screen-protectors", destination: "/products/category/tech-accessories", permanent: true },
 
       { source: "/products/solutions/storage-batteries", destination: "/products/category/solar-batteries", permanent: true },
       { source: "/products/solutions/electric-mobility", destination: "/products/category/electric-motorcycles", permanent: true },
