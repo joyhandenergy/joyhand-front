@@ -67,6 +67,8 @@ const nextConfig = {
       { source: "/blog/off-grid-vs-hybrid-solar", destination: "/blog/solar-battery-sizing-5kwh-10kwh-lifepo4", permanent: true },
       { source: "/category/eWheel-Chairs-c129495888", destination: "/products/category/electric-motorcycles", permanent: true },
       { source: "/category/eBicycles-c124119062", destination: "/products/category/electric-motorcycles", permanent: true },
+      { source: "/category/eMotorcycles", destination: "/products/category/electric-motorcycles", permanent: true },
+      { source: "/category/eVehicle-parts-c124119067", destination: "/products", permanent: true },
 
       // SEO Migrations for Upgraded Category URLs
       { source: "/products/category/storage-batteries", destination: "/products/category/solar-batteries", permanent: true },
