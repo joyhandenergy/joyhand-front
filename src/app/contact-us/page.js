@@ -54,7 +54,7 @@ export default function ContactPage() {
           "name": "JoyHand Energy",
           "legalName": "Guangzhou Joyhand Energy Technology Co., Ltd.",
           "url": "https://www.joyhand.com",
-          "logo": "https://www.joyhand.com/logo.png",
+          "logo": "https://www.joyhand.com/images/logos/joyhand-logo.png",
           "contactPoint": [
             {
               "@type": "ContactPoint",

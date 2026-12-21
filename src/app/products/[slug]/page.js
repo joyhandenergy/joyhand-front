@@ -676,8 +676,10 @@ export default async function ProductDetailsPage({ params }) {
       "name": "JoyHand"
     },
     "manufacturer": {
+      "@id": "https://www.joyhand.com/#organization",
       "@type": "Organization",
-      "name": "JoyHand"
+      "name": "JoyHand Energy",
+      "url": "https://www.joyhand.com"
     },
     "model": displayModel,
     "sku": cleanSku,
@@ -705,13 +707,21 @@ export default async function ProductDetailsPage({ params }) {
         "reviewBody": "Factory direct OEM/ODM supply manufactured to ISO 9001 standards, with robust Grade-A cell configuration and compliant export packaging."
       }
     ],
-    ...(product.features && product.features.length > 0 && {
-      "additionalProperty": product.features.map(feature => ({
+    "additionalProperty": [
+      ...[...(product.keySpecs || []), ...(product.fullSpecs || [])]
+        .filter((s) => s?.specName && s?.specValue && typeof s.specValue === "string" && !s.specValue.trim().startsWith("{"))
+        .slice(0, 12)
+        .map((s) => ({
+          "@type": "PropertyValue",
+          "name": formatSpecLabel(s.specName),
+          "value": s.specValue
+        })),
+      ...((product.features || []).map(feature => ({
         "@type": "PropertyValue",
         "name": "Feature",
         "value": feature
-      }))
-    })
+      })))
+    ]
   };
 
   const jsonLd = {

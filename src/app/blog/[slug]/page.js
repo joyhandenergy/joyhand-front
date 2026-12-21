@@ -150,7 +150,7 @@ function sanitizePortableBlocks(blocks, enableAutoLinks = true, existingRelatedL
 async function getAllPosts() {
   let sanityPosts = [];
   try {
-    const rawSanity = await client.fetch(`*[_type == "post" && !(_id in path("drafts.**"))] | order(publishedAt desc) {
+    const rawSanity = await client.fetch(`*[_type == "post" && !(_id in path("drafts.**"))] | order(coalesce(publishedAt, _createdAt) desc) {
       _id,
       title,
       metaTitle,
@@ -159,6 +159,7 @@ async function getAllPosts() {
       excerpt,
       mainImage,
       publishedAt,
+      _createdAt,
       readTime,
       body[]{
         ...,
@@ -199,7 +200,7 @@ async function getAllPosts() {
         slug: p.slug,
         excerpt: cleanBlogText(p.excerpt || ""),
         image: p.mainImage?.asset ? urlFor(p.mainImage).url() : "/images/placeholder.jpg",
-        date: p.publishedAt,
+        date: p.publishedAt || p._createdAt,
         readTime: p.readTime || "6 min read",
         category: cleanBlogText(p.category || "Energy Technology"),
         body: sanitizePortableBlocks(p.body, p.autoKeywordLinks !== false, resolvedRelatedLinks),
@@ -337,12 +338,13 @@ export default async function BlogDetailsPage({ params }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Article", "BlogPosting"],
+        "@type": "BlogPosting",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": `https://www.joyhand.com/blog/${blogPost.slug}`
         },
         "headline": blogPost.title,
+        "articleSection": blogPost.category || "Energy Technology",
         "image": [
           blogPost.image?.startsWith('http') ? blogPost.image : `https://www.joyhand.com${blogPost.image || "/homeImg/businessModelImage001.jpg"}`
         ],
@@ -354,37 +356,16 @@ export default async function BlogDetailsPage({ params }) {
           "url": "https://www.joyhand.com/about-us"
         },
         "publisher": {
+          "@id": "https://www.joyhand.com/#organization",
           "@type": "Organization",
           "name": "JoyHand Energy",
+          "url": "https://www.joyhand.com",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.joyhand.com/homeImg/businessModelImage001.jpg"
+            "url": "https://www.joyhand.com/images/logos/joyhand-logo.png"
           }
         },
         "description": cleanBlogText(blogPost.metaDescription || blogPost.excerpt || "")
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Manufacturing Intel",
-            "item": "https://www.joyhand.com/blog"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": blogPost.category || "Technology",
-            "item": "https://www.joyhand.com/blog"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": blogPost.title,
-            "item": `https://www.joyhand.com/blog/${blogPost.slug}`
-          }
-        ]
       }
     ]
   };

@@ -56,13 +56,14 @@ export const metadata = {
 async function getBlogPosts() {
   let sanityPosts = [];
   try {
-    const rawSanity = await client.fetch(`*[_type == "post" && !(_id in path("drafts.**"))] | order(publishedAt desc) {
+    const rawSanity = await client.fetch(`*[_type == "post" && !(_id in path("drafts.**"))] | order(coalesce(publishedAt, _createdAt) desc) {
       _id,
       title,
       "slug": slug.current,
       excerpt,
       mainImage,
       publishedAt,
+      _createdAt,
       readTime,
       "category": categories[0]->title
     }`);
@@ -73,7 +74,7 @@ async function getBlogPosts() {
       slug: p.slug,
       excerpt: cleanGeoText(p.excerpt || ""),
       image: p.mainImage?.asset ? urlFor(p.mainImage).width(720).auto("format").quality(80).url() : "/images/placeholder.jpg",
-      date: p.publishedAt,
+      date: p.publishedAt || p._createdAt,
       readTime: p.readTime || "6 min read",
       category: cleanGeoText(p.category || "Energy Technology")
     }));
@@ -103,7 +104,7 @@ export default async function BlogPage() {
       "name": "JoyHand Energy",
       "legalName": "Guangzhou Joyhand Energy Technology Co., Ltd.",
       "url": "https://www.joyhand.com",
-      "logo": "https://www.joyhand.com/logo.png"
+      "logo": "https://www.joyhand.com/images/logos/joyhand-logo.png"
     }
   };
 

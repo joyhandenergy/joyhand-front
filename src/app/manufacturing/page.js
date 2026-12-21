@@ -37,20 +37,49 @@ export const metadata = {
 export default function ManufacturingPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "OEM/ODM Manufacturing Facilities & Production Hub",
-    "serviceType": "OEM/ODM Hardware Manufacturing & Facility Production",
-    "provider": {
-      "@type": "Organization",
-      "name": "JoyHand Energy",
-      "url": "https://www.joyhand.com"
-    },
-    "areaServed": ["Americas", "Africa", "Asia", "Europe", "Global"],
-    "description": "50,000 m² integrated production facility in Guangzhou, China. Automated LiFePO4 battery assembly, solar inverter lines, EV chassis fabrication, and ISO 9001:2015 QC testing.",
-    "offers": {
-      "@type": "Offer",
-      "description": "Direct factory B2B container supply and custom OEM/ODM production for lithium batteries, e-motorcycles, and solar hardware built to CE, UL, and UN38.3 standards."
-    }
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://www.joyhand.com/manufacturing#service",
+        "name": "OEM/ODM Manufacturing Facilities & Production Hub",
+        "serviceType": "OEM/ODM Hardware Manufacturing & Facility Production",
+        "provider": {
+          "@id": "https://www.joyhand.com/#organization",
+          "@type": "Organization",
+          "name": "JoyHand Energy",
+          "url": "https://www.joyhand.com",
+          "logo": "https://www.joyhand.com/images/logos/joyhand-logo.png"
+        },
+        "areaServed": ["Americas", "Africa", "Asia", "Europe", "Global"],
+        "description": "50,000 m² integrated production facility in Guangzhou, China. Automated LiFePO4 battery assembly, solar inverter lines, EV chassis fabrication, and ISO 9001:2015 QC testing.",
+        "offers": {
+          "@type": "Offer",
+          "description": "Direct factory B2B container supply and custom OEM/ODM production for lithium batteries, e-motorcycles, and solar hardware built to CE, UL, and UN38.3 standards."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.joyhand.com/manufacturing#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What quality control inspections happen before export container loading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every LiFePO4 pack and hybrid inverter undergoes automated OCV/internal-resistance cell grading, laser busbar welding checks, full-load thermal burn-in testing, and serialized cycle verification before UN38.3 packaging."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the standard OEM and ODM production lead time at JoyHand?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard OEM private-label orders ship in 20–30 days depending on quantity and branding requirements, while custom ODM tooling and firmware engineering take 10–16 weeks."
+            }
+          }
+        ]
+      }
+    ]
   };
 
   return (

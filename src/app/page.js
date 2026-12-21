@@ -19,7 +19,7 @@ export const metadata = {
   title: {
     absolute: "Solar Battery & Electric Scooter Manufacturer | JoyHand",
   },
-  description: "Direct China OEM/ODM factory & wholesale supplier of LiFePO4 solar batteries, electric scooters & motorcycles, hybrid inverters, solar panels & power banks.",
+  description: "Direct China OEM/ODM manufacturer of LiFePO4 solar batteries, electric scooters, hybrid inverters, solar panels, and power banks.",
   keywords: [
     "joyhand energy",
     "solar battery electric scooter manufacturer",
@@ -38,7 +38,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Solar Battery & Electric Scooter Manufacturer | JoyHand",
-    description: "Direct China OEM/ODM factory & wholesale supplier of LiFePO4 solar batteries, electric scooters & motorcycles, hybrid inverters, solar panels & power banks.",
+    description: "Direct China OEM/ODM manufacturer of LiFePO4 solar batteries, electric scooters, hybrid inverters, solar panels, and power banks.",
     url: "https://www.joyhand.com/",
     siteName: "JoyHand",
     type: "website",
@@ -54,7 +54,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Solar Battery & Electric Scooter Manufacturer | JoyHand",
-    description: "Direct China OEM/ODM factory & wholesale supplier of LiFePO4 solar batteries, electric scooters & motorcycles, hybrid inverters, solar panels & power banks.",
+    description: "Direct China OEM/ODM manufacturer of LiFePO4 solar batteries, electric scooters, hybrid inverters, solar panels, and power banks.",
     images: ["/homeImg/businessModelImage001.jpg"],
   }
 };
@@ -62,13 +62,14 @@ export const metadata = {
 async function getFeaturedBlogPosts() {
   let sanityPosts = [];
   try {
-    const rawSanity = await client.fetch(`*[_type == "post" && !(_id in path("drafts.**"))] | order(publishedAt desc)[0...5] {
+    const rawSanity = await client.fetch(`*[_type == "post" && !(_id in path("drafts.**"))] | order(coalesce(publishedAt, _createdAt) desc)[0...5] {
       _id,
       title,
       "slug": slug.current,
       excerpt,
       mainImage,
       publishedAt,
+      _createdAt,
       readTime,
       "category": categories[0]->title
     }`);
@@ -79,7 +80,7 @@ async function getFeaturedBlogPosts() {
       slug: p.slug,
       excerpt: cleanGeoText(p.excerpt || ""),
       image: p.mainImage?.asset ? urlFor(p.mainImage).width(720).auto("format").quality(80).url() : "/images/placeholder.jpg",
-      date: p.publishedAt,
+      date: p.publishedAt || p._createdAt,
       readTime: p.readTime || "6 min read",
       category: cleanGeoText(p.category || "Energy Technology")
     }));
@@ -100,10 +101,11 @@ export default async function Home() {
     "@graph": [
       {
         "@type": "Organization",
+        "@id": "https://www.joyhand.com/#organization",
         "name": "JoyHand Energy",
         "legalName": "Guangzhou Joyhand Energy Technology Co., Ltd.",
         "url": "https://www.joyhand.com",
-        "logo": "https://www.joyhand.com/homeImg/businessModelImage001.jpg",
+        "logo": "https://www.joyhand.com/images/logos/joyhand-logo.png",
         "image": "https://www.joyhand.com/homeImg/businessModelImage001.jpg",
         "description": "Direct China OEM/ODM factory & wholesale supplier of LiFePO4 solar batteries, electric scooters & motorcycles, hybrid inverters, solar panels & custom power banks.",
         "email": "sales@joyhand.com",
@@ -143,7 +145,12 @@ export default async function Home() {
           "availableLanguage": ["en", "zh"]
         },
         "sameAs": [
-          "https://www.linkedin.com/in/joyhand-energy-022aa3451"
+          "https://www.linkedin.com/in/joyhand-energy-022aa3451",
+          "https://www.youtube.com/@joyhandenergy",
+          "https://www.tiktok.com/@joyhandenergy",
+          "https://www.facebook.com/joyhandenergy",
+          "https://www.instagram.com/joyhandenergy/",
+          "https://www.pinterest.com/joyhandenergy/"
         ],
         "knowsAbout": [
           "LiFePO4 Solar Battery Manufacturing",
@@ -167,9 +174,43 @@ export default async function Home() {
       },
       {
         "@type": "WebSite",
+        "@id": "https://www.joyhand.com/#website",
         "name": "JoyHand",
         "alternateName": "JoyHand Energy",
-        "url": "https://www.joyhand.com"
+        "url": "https://www.joyhand.com",
+        "publisher": {
+          "@id": "https://www.joyhand.com/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.joyhand.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does JoyHand Energy manufacture at its Guangzhou factory?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JoyHand Energy manufactures Grade-A LiFePO4 solar storage batteries, split-phase and off-grid hybrid solar inverters, portable power stations, foldable solar panels, electric scooters and motorcycles, custom OEM power banks, and commercial tech accessories across a 50,000 m² facility in Guangzhou, China."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What export and safety standards are JoyHand batteries and scooters engineered to meet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JoyHand production lines operate to ISO 9001:2015 standards, manufacturing solar storage systems and vehicles engineered for UL 1973, UL 2272, CE, IEC 62619, FCC Part 15, EEC/COC, and UN38.3 / MSDS dangerous-goods transport requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can B2B importers order private-label OEM branding and mixed containers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. JoyHand supplies private-label OEM logos, custom packaging, CAN/RS485 inverter BMS protocol matching (Deye, Growatt, Victron), and 20GP/40HQ mixed-container consolidation with 20–30 day standard production lead times."
+            }
+          }
+        ]
       }
     ]
   };

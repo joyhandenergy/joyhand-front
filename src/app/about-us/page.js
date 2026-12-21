@@ -4,7 +4,7 @@ export const metadata = {
   title: {
     absolute: "About JoyHand | China Battery & E-Motorcycle Factory",
   },
-  description: "Discover JoyHand: a 28-year China factory manufacturing LiFePO4 batteries, electric motorcycles & solar hardware. See our facility, leadership & standards.",
+  description: "Discover JoyHand: a 28-year Guangzhou factory manufacturing LiFePO4 batteries, electric motorcycles, and solar hardware built to ISO 9001:2015.",
   keywords: [
     "JoyHand factory",
     "JoyHand battery manufacturer",
@@ -18,7 +18,7 @@ export const metadata = {
   },
   openGraph: {
     title: "About JoyHand | China Battery & E-Motorcycle Factory",
-    description: "Discover JoyHand: a 28-year China factory manufacturing LiFePO4 batteries, electric motorcycles & solar hardware. See our facility, leadership & standards.",
+    description: "Discover JoyHand: a 28-year Guangzhou factory manufacturing LiFePO4 batteries, electric motorcycles, and solar hardware built to ISO 9001:2015.",
     url: "https://www.joyhand.com/about-us",
     type: "website",
     images: [
@@ -41,7 +41,7 @@ export default function AboutPage() {
         "@id": "https://www.joyhand.com/about-us#webpage",
         "url": "https://www.joyhand.com/about-us",
         "name": "About JoyHand | China Battery & E-Motorcycle Factory",
-        "description": "Discover JoyHand: a 28-year China factory manufacturing LiFePO4 batteries, electric motorcycles & solar hardware. See our facility, leadership & standards.",
+        "description": "Discover JoyHand: a 28-year Guangzhou factory manufacturing LiFePO4 batteries, electric motorcycles, and solar hardware built to ISO 9001:2015.",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.joyhand.com/#website",
@@ -58,7 +58,7 @@ export default function AboutPage() {
         "name": "JoyHand Energy",
         "legalName": "Guangzhou Joyhand Energy Technology Co., Ltd.",
         "url": "https://www.joyhand.com",
-        "logo": "https://www.joyhand.com/logo.png",
+        "logo": "https://www.joyhand.com/images/logos/joyhand-logo.png",
         "foundingDate": "1998",
         "description": "JoyHand is a direct manufacturer based in Guangzhou, China. Founded in 1998, we own and operate a 50,000 m² production facility where we build LiFePO4 batteries, electric motorcycles, and solar hardware.",
         "founder": {

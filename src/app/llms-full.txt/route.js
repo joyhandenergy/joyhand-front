@@ -37,7 +37,7 @@ export async function GET() {
           "slug": slug.current,
           excerpt,
           publishedAt
-        } | order(publishedAt desc)`
+        } | order(coalesce(publishedAt, _createdAt) desc)`
       ),
     ]);
     products = (products || []).filter((p) => p.slug && !isRedirectedSlug(p.slug));

@@ -23,7 +23,7 @@ export async function generateMetadata({ searchParams }) {
     title: {
       absolute: title,
     },
-    description: "China wholesale supplier & OEM/ODM manufacturer of LiFePO4 solar batteries, hybrid inverters, electric scooters & motorcycles, solar panels & power banks.",
+    description: "China wholesale manufacturer of LiFePO4 solar batteries, hybrid inverters, electric scooters, portable power stations, solar panels, and power banks.",
     keywords: [
       "china wholesale energy storage supplier",
       "oem battery solar scooter manufacturer",
@@ -41,7 +41,7 @@ export async function generateMetadata({ searchParams }) {
     },
     openGraph: {
       title,
-      description: "China wholesale supplier & OEM/ODM manufacturer of LiFePO4 solar batteries, hybrid inverters, electric scooters & motorcycles, solar panels & power banks.",
+      description: "China wholesale manufacturer of LiFePO4 solar batteries, hybrid inverters, electric scooters, portable power stations, solar panels, and power banks.",
       url: canonical,
       type: "website",
       images: [
@@ -189,7 +189,7 @@ export default async function ProductsPage({ searchParams }) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Wholesale Battery, Solar & Scooter Supplier | JoyHand",
-    "description": "China wholesale supplier & OEM/ODM manufacturer of LiFePO4 solar batteries, hybrid inverters, electric scooters & motorcycles, solar panels & power banks.",
+    "description": "China wholesale manufacturer of LiFePO4 solar batteries, hybrid inverters, electric scooters, portable power stations, solar panels, and power banks.",
     "url": currentPage > 1 ? `https://www.joyhand.com/products?page=${currentPage}` : "https://www.joyhand.com/products",
     "publisher": {
       "@type": "Organization",
