@@ -15,7 +15,8 @@ import { PortableText } from "@portabletext/react";
 import { sanitizeProductForSeo, formatSeoTitle, formatSeoDescription, cleanGeoText, buildProductFaqs, isTechAccessoryProduct } from "@/lib/seoSanitizer";
 import "../Products.css";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 60;
 
 
 function getCategoryIcon(category) {
@@ -506,12 +507,22 @@ export default async function ProductDetailsPage({ params }) {
   }
 
   let images = [];
-  if (sanityProduct?.gallery?.length) {
-    images = sanityProduct.gallery.filter(img => img.asset).map(img => urlFor(img).url());
+  const seenRefs = new Set();
+  const addSanityImage = (img) => {
+    const ref = img?.asset?._ref;
+    if (!img?.asset || (ref && seenRefs.has(ref))) return;
+    if (ref) seenRefs.add(ref);
+    images.push(urlFor(img).url());
+  };
+
+  if (sanityProduct?.mainImage?.asset) {
+    addSanityImage(sanityProduct.mainImage);
   }
-  if (images.length === 0 && sanityProduct?.mainImage?.asset) {
-    images = [urlFor(sanityProduct.mainImage).url()];
-  } else if (images.length === 0 && localProduct?.gallery?.length) {
+  if (sanityProduct?.gallery?.length) {
+    sanityProduct.gallery.forEach(addSanityImage);
+  }
+
+  if (images.length === 0 && localProduct?.gallery?.length) {
     images = localProduct.gallery;
   } else if (images.length === 0 && localProduct?.image) {
     images = [localProduct.image];
