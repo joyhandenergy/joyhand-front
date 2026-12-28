@@ -3,8 +3,6 @@ import { client } from '@/sanity/lib/client';
 import { productData } from '@/data'; // fallback local data
 import { urlFor } from '@/sanity/lib/image';
 
-export const runtime = 'edge';
-
 const categoryMeta = {
   battery:            { name: "Solar Batteries",         fileName: "Solar-Batteries" },
   inverter:           { name: "Solar Inverters",         fileName: "Solar-Inverters" },

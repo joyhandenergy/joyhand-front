@@ -3,9 +3,6 @@ import { client } from '@/sanity/lib/client';
 import { productData } from '@/data'; // fallback local data
 import { urlFor } from '@/sanity/lib/image';
 
-// Edge API
-export const runtime = 'edge';
-
 export async function GET(request, { params }) {
   const { category } = await params;
   

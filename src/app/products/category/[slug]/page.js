@@ -7,8 +7,6 @@ import { urlFor } from "@/sanity/lib/image";
 import { cleanGeoText, formatSeoTitle, formatSeoDescription, isTechAccessoryProduct } from "@/lib/seoSanitizer";
 import "../../Products.css";
 
-export const runtime = "edge";
-
 export async function generateMetadata({ params, searchParams }) {
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;

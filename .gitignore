@@ -43,3 +43,7 @@ next-env.d.ts
 # test output & artifacts
 /playwright-report/
 /test-results/
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/

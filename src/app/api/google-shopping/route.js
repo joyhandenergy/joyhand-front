@@ -3,9 +3,6 @@ import { client } from '@/sanity/lib/client';
 import { productData } from '@/data'; // local fallback data
 import { urlFor } from '@/sanity/lib/image';
 
-// Edge API
-export const runtime = 'edge';
-
 // Helper function to escape XML special characters
 const escapeXml = (unsafe) => {
   if (!unsafe) return '';
