@@ -59,7 +59,7 @@ const PRODUCTS_PER_PAGE = 24;
 async function getAllProducts() {
   let sanityProducts = [];
   try {
-    const rawSanity = await client.fetch(`*[_type == "product" && !(_id in path("drafts.**"))]{
+    const rawSanity = await client.fetch(`*[_type == "product" && !(_id in path("drafts.**"))] | order(_updatedAt desc, _createdAt desc) {
       _id,
       name,
       "slug": slug.current,
